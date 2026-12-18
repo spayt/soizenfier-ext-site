@@ -58,7 +58,7 @@ const staticPages: Record<string, () => Promise<PageModule>> = {
 };
 
 // Dictionary keys look like "section.camelCase"; none should be rendered raw.
-const RAW_KEY = /\b(hero|nav|footer|projects|pricingPage|profilePage|adminPage|checkoutPage|home|services|about|contact)\.[a-z][A-Za-z]+\b/;
+const RAW_KEY = /\b(hero|nav|footer|projects|pricingPage|profilePage|adminPage|checkoutPage|realisationsPage|home|services|about|contact)\.[a-z][A-Za-z]+\b/;
 
 async function renderPage(mod: PageModule, params: Record<string, string>) {
   const element = await mod.default({ params: Promise.resolve(params) });
@@ -91,6 +91,21 @@ describe.each(["en", "fr"])("localized pages (%s)", (lang) => {
     if (!mod.generateMetadata) return;
     const metadata = await mod.generateMetadata({ params: Promise.resolve({ lang }) });
     expect(metadata.title).toBeTruthy();
+  });
+});
+
+describe("realisations page", () => {
+  it.each(["en", "fr"])("shows every shipped project, Nysymb included, in %s", async (lang) => {
+    const mod = await localizedPages["/realisations"]();
+    const element = await mod.default({ params: Promise.resolve({ lang }) });
+    const { container, getAllByRole, getByRole } = render(element);
+    expect(container.textContent).toContain("Nysymb");
+    const tabs = getAllByRole("tab").map((t) => t.textContent);
+    expect(tabs.some((t) => t?.startsWith("Nysymb"))).toBe(true);
+    expect(tabs).toHaveLength(4);
+    const site = getByRole("link", { name: lang === "fr" ? "Visiter la plateforme" : "Visit the platform", hidden: true });
+    expect(site).toHaveAttribute("href", `https://nysymb.com/${lang}`);
+    cleanup();
   });
 });
 

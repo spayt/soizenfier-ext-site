@@ -278,16 +278,25 @@ export type TranslationDictionary = {
     heading: string;
     intro: string;
     trustStat: string;
-    featuredWork: string;
-    mobileWork: string;
-    webWork: string;
+    reel: {
+      label: string;
+      previous: string;
+      next: string;
+      /** "{current}" and "{total}" are replaced. */
+      position: string;
+      /** "{n}" and "{total}" are replaced. */
+      screen: string;
+      /** "{name}" and "{n}" are replaced. */
+      screenAlt: string;
+      downloadOn: string;
+    };
+    categories: { mobile: string; platform: string; website: string };
     cta: { heading: string; description: string; button: string };
     kimuntu: {
       tagline: string;
       attribution: string;
       description: string;
       features: string[];
-      downloadOn: string;
       viewGallery: string;
     };
     kotaPona: {
@@ -295,6 +304,13 @@ export type TranslationDictionary = {
       attribution: string;
       description: string;
       viewGallery: string;
+    };
+    nysymb: {
+      tagline: string;
+      attribution: string;
+      description: string;
+      features: string[];
+      viewSite: string;
     };
     uplabAfrique: {
       tagline: string;
@@ -818,11 +834,18 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
     },
     realisationsPage: {
       heading: "We build real things.",
-      intro: "From mobile apps live in the App Store and Google Play to full bilingual websites — this is what we ship for real clients and communities.",
-      trustStat: "3 shipped projects · Mobile & Web · built for real clients",
-      featuredWork: "Featured Work",
-      mobileWork: "Mobile Apps",
-      webWork: "Websites",
+      intro: "Mobile apps live in the App Store and Google Play, a streaming platform, bilingual websites: this is what we ship for real clients and communities.",
+      trustStat: "4 shipped projects · Mobile & Web · built for real clients",
+      reel: {
+        label: "Our projects",
+        previous: "Previous project",
+        next: "Next project",
+        position: "{current} of {total}",
+        screen: "Show screen {n} of {total}",
+        screenAlt: "{name} app, screen {n}",
+        downloadOn: "Get it free on",
+      },
+      categories: { mobile: "Mobile app", platform: "Streaming platform", website: "Website" },
       cta: {
         heading: "Have a project in mind — app or website? We build it.",
         description: "From concept to launch — tell us about your project. Free first consultation, no commitment.",
@@ -840,15 +863,27 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
           "Smart split calculation — exact shares, calculated instantly",
           "Push alerts — members always know where they stand",
         ],
-        downloadOn: "Get it free on",
-        viewGallery: "View full gallery →",
+        viewGallery: "View the full gallery",
       },
       kotaPona: {
         tagline: "One app for every local business — discover stores, order groceries, and book services, all in your community.",
         attribution: "Built by SoiZenFier · iOS & Android",
         description:
           "Kota-Pona connects communities with the local businesses around them — grocery orders, service bookings, and store discovery — in one clean mobile experience.",
-        viewGallery: "View full gallery →",
+        viewGallery: "View the full gallery",
+      },
+      nysymb: {
+        tagline: "A streaming platform for the documentaries and lectures of Nysymb Lascony: 101 countries filmed, from Africa to the Caribbean, in an exclusive edition.",
+        attribution: "Built by SoiZenFier · Web platform · Live",
+        description:
+          "Nysymb wanted a real cinema for a lifetime of filming, not a video page. We built the whole platform: catalogue, subscriptions, favourites and search, in French and English, with his own field photos front and centre.",
+        features: [
+          "Documentaries and lectures, with no ads",
+          "Online subscription and payment",
+          "Favourites and search across the whole catalogue",
+          "Fully bilingual, French and English",
+        ],
+        viewSite: "Visit the platform",
       },
       uplabAfrique: {
         tagline: "A data-driven platform mapping urban growth across Africa's most overlooked secondary cities — built to turn territorial foresight into something decision-makers can actually use.",
@@ -1364,11 +1399,18 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
     },
     realisationsPage: {
       heading: "On construit des vraies choses.",
-      intro: "Des applications mobiles disponibles sur l'App Store et Google Play jusqu'aux sites web bilingues complets — voici ce qu'on livre pour de vrais clients et communautés.",
-      trustStat: "3 réalisations livrées · Mobile & Web · pour de vrais clients",
-      featuredWork: "Projet en vedette",
-      mobileWork: "Applications mobiles",
-      webWork: "Sites web",
+      intro: "Des applications mobiles sur l'App Store et Google Play, une plateforme de streaming, des sites web bilingues : voici ce qu'on livre pour de vrais clients et communautés.",
+      trustStat: "4 réalisations livrées · Mobile & Web · pour de vrais clients",
+      reel: {
+        label: "Nos projets",
+        previous: "Projet précédent",
+        next: "Projet suivant",
+        position: "{current} sur {total}",
+        screen: "Afficher l'écran {n} sur {total}",
+        screenAlt: "Application {name}, écran {n}",
+        downloadOn: "Télécharger gratuitement sur",
+      },
+      categories: { mobile: "Application mobile", platform: "Plateforme de streaming", website: "Site web" },
       cta: {
         heading: "Une idée de projet — app ou site web ? On la construit.",
         description: "Du concept au lancement — parlez-nous de votre projet. Première consultation gratuite, sans engagement.",
@@ -1386,15 +1428,27 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
           "Calcul de répartition intelligent — quotes-parts exactes, calculées instantanément",
           "Alertes push — les membres savent toujours où ils en sont",
         ],
-        downloadOn: "Télécharger gratuitement sur",
-        viewGallery: "Voir la galerie complète →",
+        viewGallery: "Voir la galerie complète",
       },
       kotaPona: {
         tagline: "Une seule appli pour tous les commerces locaux — découvrez des boutiques, commandez vos courses et réservez des services, dans votre communauté.",
         attribution: "Développé par SoiZenFier · iOS & Android",
         description:
           "Kota-Pona connecte les communautés aux commerces locaux qui les entourent — commandes d'épicerie, réservation de services et découverte de boutiques — dans une seule application mobile soignée.",
-        viewGallery: "Voir la galerie complète →",
+        viewGallery: "Voir la galerie complète",
+      },
+      nysymb: {
+        tagline: "Une plateforme de streaming pour les documentaires et conférences de Nysymb Lascony : 101 pays filmés, de l'Afrique aux Caraïbes, en édition exclusive.",
+        attribution: "Développé par SoiZenFier · Plateforme web · En ligne",
+        description:
+          "Nysymb voulait une vraie salle de cinéma pour toute une vie de tournages, pas une simple page de vidéos. On a construit toute la plateforme : catalogue, abonnements, favoris et recherche, en français et en anglais, avec ses propres photos de terrain au premier plan.",
+        features: [
+          "Documentaires et conférences, sans publicité",
+          "Abonnement et paiement en ligne",
+          "Favoris et recherche dans tout le catalogue",
+          "Entièrement bilingue, français et anglais",
+        ],
+        viewSite: "Visiter la plateforme",
       },
       uplabAfrique: {
         tagline: "Une plateforme axée sur la donnée qui cartographie la croissance urbaine des villes secondaires africaines les moins regardées — pensée pour transformer la prospective territoriale en un outil que les décideurs peuvent réellement utiliser.",
