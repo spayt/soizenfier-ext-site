@@ -58,6 +58,7 @@ export default async function RealisationsPage({ params }: Props) {
               position: r.reel.position,
               screen: r.reel.screen,
               downloadOn: r.reel.downloadOn,
+              comingSoon: r.reel.comingSoon,
             }}
           />
         </div>

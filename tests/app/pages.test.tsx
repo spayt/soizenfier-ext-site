@@ -102,7 +102,8 @@ describe("realisations page", () => {
     expect(container.textContent).toContain("Nysymb");
     const tabs = getAllByRole("tab").map((t) => t.textContent);
     expect(tabs.some((t) => t?.startsWith("Nysymb"))).toBe(true);
-    expect(tabs).toHaveLength(4);
+    expect(tabs).toHaveLength(5);
+    expect(tabs.some((t) => t?.startsWith("Nysymb App"))).toBe(true);
     const site = getByRole("link", { name: lang === "fr" ? "Visiter la plateforme" : "Visit the platform", hidden: true });
     expect(site).toHaveAttribute("href", `https://nysymb.com/${lang}`);
     cleanup();

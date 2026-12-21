@@ -13,6 +13,7 @@ const labels: ReelLabels = {
   position: "{current} of {total}",
   screen: "Show screen {n} of {total}",
   downloadOn: "Download on",
+  comingSoon: "Coming soon on",
 };
 
 const theme = { surface: "#000", ink: "#fff", muted: "#ccc", accent: "#f00", dark: true };
@@ -208,14 +209,35 @@ describe("ProjectReel app screens", () => {
 describe("realisations data", () => {
   it.each(["en", "fr"] as const)("links Nysymb to its %s site first", (lang) => {
     const built = buildProjects(lang, getDictionary(lang));
-    expect(built.map((p) => p.id)).toEqual(["nysymb", "kimuntu", "kota-pona", "uplab-afrique"]);
+    expect(built.map((p) => p.id)).toEqual(["nysymb", "nysymb-app", "kimuntu", "kota-pona", "uplab-afrique"]);
     const nysymb = built[0];
     expect(nysymb.links[0]).toMatchObject({ kind: "site", href: `https://nysymb.com/${lang}` });
     expect(nysymb.media.type).toBe("web");
   });
 
+  it.each(["en", "fr"] as const)("lists the Nysymb app on the App Store (%s) and Google Play as coming soon", (lang) => {
+    const app = buildProjects(lang, getDictionary(lang)).find((p) => p.id === "nysymb-app")!;
+    expect(app.links).toEqual([
+      { kind: "appStore", href: `https://apps.apple.com/ca/app/nysymb/id6805629598?l=${lang === "fr" ? "fr-CA" : "en"}` },
+      { kind: "googlePlaySoon" },
+    ]);
+    expect(app.media).toMatchObject({ type: "phone", framed: false, backdrop: { src: reelImages.nysymbAppBanner } });
+    if (app.media.type === "phone") expect(app.media.screens).toHaveLength(5);
+  });
+
+  it("shows Google Play 'coming soon' as a badge, not a link", () => {
+    render(<ProjectReel projects={buildProjects("fr", getDictionary("fr"))} labels={{ ...labels, comingSoon: "Bientôt disponible sur" }} />);
+    fireEvent.click(screen.getByRole("tab", { name: /Nysymb App/ }));
+    const panel = screen.getByRole("tabpanel");
+    const soon = within(panel).getAllByTestId("store-soon").find((el) => !el.closest("[inert]"))!;
+    expect(soon).toHaveTextContent("Bientôt disponible surGoogle Play");
+    expect(soon.closest("a")).toBeNull();
+    expect(within(panel).getByRole("link", { name: /App Store/ })).toHaveAttribute("href", expect.stringContaining("id6805629598"));
+    expect(within(panel).queryByRole("link", { name: /Google Play/ })).toBeNull();
+  });
+
   it("every reel image exists in /public", () => {
-    const paths = Object.values(reelImages).flatMap((v) => (Array.isArray(v) ? v : Object.values(v))) as string[];
+    const paths = Object.values(reelImages).flatMap((v) => (typeof v === "string" ? [v] : Array.isArray(v) ? v : Object.values(v)));
     expect(paths.length).toBeGreaterThan(0);
     for (const p of paths) expect(existsSync(join(process.cwd(), "public", p)), p).toBe(true);
   });

@@ -223,6 +223,35 @@
   transform: scale(1.35);
 }
 
+/* Store visuals that carry their own device frame: no bezel, just a card. */
+.shot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 190px;
+  aspect-ratio: 600 / 1304;
+}
+.shot .phoneScreen {
+  border-radius: 18px;
+  box-shadow:
+    0 28px 50px -18px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* Store banner behind the screens, faded into the stage colour. */
+.backdrop {
+  object-fit: cover;
+  opacity: 0.22;
+  filter: blur(2px);
+  transform: scale(1.04); /* hides the blur's soft edges */
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+
+.soon {
+  opacity: 0.75;
+  cursor: default;
+}
+
 /* A browser mock is shorter than a phone: smaller device zone on phones. */
 .device[data-kind="web"],
 .copy[data-kind="web"] {
@@ -338,6 +367,12 @@
     width: 250px;
     border-radius: 40px;
     padding: 9px;
+  }
+  .shot {
+    width: 250px;
+  }
+  .backdrop {
+    mask-image: linear-gradient(to left, #000 40%, transparent);
   }
   .phoneScreen {
     border-radius: 32px;

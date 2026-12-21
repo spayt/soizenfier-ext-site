@@ -21,6 +21,9 @@ export const reelImages = {
     "06-Book-Local-Services.png",
   ].map((f) => `/Kota-PonaAppImages/${f}`),
   nysymb: { desktop: "/NysymbImages/desktop.jpg", mobile: "/NysymbImages/mobile.jpg" },
+  // App Store visuals (they include their own device frame).
+  nysymbApp: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg"].map((f) => `/NysymbAppImages/${f}`),
+  nysymbAppBanner: "/NysymbAppImages/banner.jpg",
   uplabAfrique: { desktop: "/UplabAfriqueImages/desktop.png", mobile: "/UplabAfriqueImages/mobile.png" },
 };
 
@@ -48,6 +51,25 @@ export function buildProjects(lang: Locale, dict: TranslationDictionary): ReelPr
         host: "nysymb.com",
         desktop: { src: reelImages.nysymb.desktop, alt: `Nysymb — ${lang === "fr" ? "accueil sur ordinateur" : "home page on desktop"}` },
         mobile: { src: reelImages.nysymb.mobile, alt: `Nysymb — ${lang === "fr" ? "accueil sur mobile" : "home page on mobile"}` },
+      },
+      theme: themes.nysymb,
+    },
+    {
+      id: "nysymb-app",
+      name: "Nysymb App",
+      category: r.categories.mobile,
+      attribution: r.nysymbApp.attribution,
+      tagline: r.nysymbApp.tagline,
+      description: r.nysymbApp.description,
+      features: r.nysymbApp.features,
+      links: [
+        { kind: "appStore", href: `https://apps.apple.com/ca/app/nysymb/id6805629598?l=${lang === "fr" ? "fr-CA" : "en"}` },
+        { kind: "googlePlaySoon" },
+      ],
+      media: {
+        ...phone("Nysymb", reelImages.nysymbApp),
+        framed: false,
+        backdrop: { src: reelImages.nysymbAppBanner, alt: "" },
       },
       theme: themes.nysymb,
     },

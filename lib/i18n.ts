@@ -289,6 +289,7 @@ export type TranslationDictionary = {
       /** "{name}" and "{n}" are replaced. */
       screenAlt: string;
       downloadOn: string;
+      comingSoon: string;
     };
     categories: { mobile: string; platform: string; website: string };
     cta: { heading: string; description: string; button: string };
@@ -311,6 +312,12 @@ export type TranslationDictionary = {
       description: string;
       features: string[];
       viewSite: string;
+    };
+    nysymbApp: {
+      tagline: string;
+      attribution: string;
+      description: string;
+      features: string[];
     };
     uplabAfrique: {
       tagline: string;
@@ -835,7 +842,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
     realisationsPage: {
       heading: "We build real things.",
       intro: "Mobile apps live in the App Store and Google Play, a streaming platform, bilingual websites: this is what we ship for real clients and communities.",
-      trustStat: "4 shipped projects · Mobile & Web · built for real clients",
+      trustStat: "5 shipped projects · Mobile & Web · built for real clients",
       reel: {
         label: "Our projects",
         previous: "Previous project",
@@ -844,6 +851,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
         screen: "Show screen {n} of {total}",
         screenAlt: "{name} app, screen {n}",
         downloadOn: "Get it free on",
+        comingSoon: "Coming soon on",
       },
       categories: { mobile: "Mobile app", platform: "Streaming platform", website: "Website" },
       cta: {
@@ -884,6 +892,18 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
           "Fully bilingual, French and English",
         ],
         viewSite: "Visit the platform",
+      },
+      nysymbApp: {
+        tagline: "The Nysymb catalogue on iPhone: African documentaries filmed on location, streamed by subscription.",
+        attribution: "Built by SoiZenFier · 2026 · iOS, Android coming soon",
+        description:
+          "The same films as the web platform, made for the phone. Pick a film back up where you left it, keep your favourites, and get a notification for every new release. Subscriptions and rentals go through the App Store.",
+        features: [
+          "The whole catalogue, with no ads",
+          "Resume playback where you left off",
+          "Favourites and new-release notifications",
+          "Monthly or yearly plan, or a 48-hour rental",
+        ],
       },
       uplabAfrique: {
         tagline: "A data-driven platform mapping urban growth across Africa's most overlooked secondary cities — built to turn territorial foresight into something decision-makers can actually use.",
@@ -1400,7 +1420,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
     realisationsPage: {
       heading: "On construit des vraies choses.",
       intro: "Des applications mobiles sur l'App Store et Google Play, une plateforme de streaming, des sites web bilingues : voici ce qu'on livre pour de vrais clients et communautés.",
-      trustStat: "4 réalisations livrées · Mobile & Web · pour de vrais clients",
+      trustStat: "5 réalisations livrées · Mobile & Web · pour de vrais clients",
       reel: {
         label: "Nos projets",
         previous: "Projet précédent",
@@ -1409,6 +1429,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
         screen: "Afficher l'écran {n} sur {total}",
         screenAlt: "Application {name}, écran {n}",
         downloadOn: "Télécharger gratuitement sur",
+        comingSoon: "Bientôt disponible sur",
       },
       categories: { mobile: "Application mobile", platform: "Plateforme de streaming", website: "Site web" },
       cta: {
@@ -1449,6 +1470,18 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
           "Entièrement bilingue, français et anglais",
         ],
         viewSite: "Visiter la plateforme",
+      },
+      nysymbApp: {
+        tagline: "Le catalogue Nysymb sur iPhone : le documentaire africain filmé sur place, en streaming par abonnement.",
+        attribution: "Développé par SoiZenFier · 2026 · iOS, Android bientôt",
+        description:
+          "Les mêmes films que la plateforme web, pensés pour le téléphone. On reprend un film là où on l'a laissé, on garde ses favoris, et une notification arrive à chaque nouvelle sortie. L'abonnement et la location passent par l'App Store.",
+        features: [
+          "Tout le catalogue, sans publicité",
+          "Reprise de lecture là où on s'est arrêté",
+          "Favoris et notifications à chaque nouveauté",
+          "Abonnement mensuel ou annuel, ou location 48 h",
+        ],
       },
       uplabAfrique: {
         tagline: "Une plateforme axée sur la donnée qui cartographie la croissance urbaine des villes secondaires africaines les moins regardées — pensée pour transformer la prospective territoriale en un outil que les décideurs peuvent réellement utiliser.",

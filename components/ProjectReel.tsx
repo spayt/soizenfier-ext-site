@@ -33,11 +33,20 @@ export type ReelTheme = {
 export type ReelLink =
   | { kind: "appStore"; href: string }
   | { kind: "googlePlay"; href: string }
+  /** Store listing not live yet: a non-clickable "coming soon" badge. */
+  | { kind: "googlePlaySoon" }
   | { kind: "site"; href: string; label: string }
   | { kind: "gallery"; href: string; label: string };
 
 export type ReelMedia =
-  | { type: "phone"; screens: { src: string; alt: string }[] }
+  | {
+      type: "phone";
+      screens: { src: string; alt: string }[];
+      /** false for store visuals that already include a device frame. */
+      framed?: boolean;
+      /** Wide image shown behind the screens (e.g. the store banner). */
+      backdrop?: { src: string; alt: string };
+    }
   | {
       type: "web";
       host: string;
@@ -65,6 +74,7 @@ export type ReelLabels = {
   position: string;
   screen: string;
   downloadOn: string;
+  comingSoon: string;
 };
 
 const SCREEN_INTERVAL_MS = 3200;
@@ -90,12 +100,14 @@ function ProjectLink({
   link,
   theme,
   downloadOn,
+  comingSoon,
   primary,
   tabIndex,
 }: {
   link: ReelLink;
   theme: ReelTheme;
   downloadOn: string;
+  comingSoon: string;
   primary: boolean;
   tabIndex: number;
 }) {
@@ -104,6 +116,20 @@ function ProjectLink({
   const outline: CSSProperties = { color: theme.ink, borderColor: `color-mix(in srgb, ${theme.ink} 35%, transparent)` };
   const style = primary ? solid : outline;
   const base = `${styles.action} inline-flex items-center gap-3 rounded-lg border px-4 py-2.5 text-sm font-semibold`;
+
+  if (link.kind === "googlePlaySoon") {
+    return (
+      <span className={`${base} ${styles.soon}`} style={outline} data-testid="store-soon">
+        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={PLAY_PATH} />
+        </svg>
+        <span className="text-left leading-tight">
+          <span className="block text-[10px] font-medium opacity-75">{comingSoon}</span>
+          <span className="font-bold">Google Play</span>
+        </span>
+      </span>
+    );
+  }
 
   if (link.kind === "appStore" || link.kind === "googlePlay") {
     const store = link.kind === "appStore" ? "App Store" : "Google Play";
@@ -149,9 +175,9 @@ function Phone({
   className?: string;
 }) {
   if (project.media.type !== "phone") return null;
-  const { screens } = project.media;
+  const { screens, framed = true } = project.media;
   return (
-    <div className={`${styles.phone} ${className}`}>
+    <div className={`${framed ? styles.phone : styles.shot} ${className}`}>
       <div className={styles.phoneScreen}>
         {screens.map((screen, i) => (
           <Image
@@ -359,6 +385,16 @@ export default function ProjectReel({ projects, labels }: { projects: ReelProjec
               aria-hidden={i === active ? undefined : true}
             >
               <div className={styles.device} data-kind={p.media.type}>
+                {p.media.type === "phone" && p.media.backdrop && (
+                  <Image
+                    src={p.media.backdrop.src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 900px) 560px, 100vw"
+                    className={styles.backdrop}
+                    aria-hidden="true"
+                  />
+                )}
                 {p.media.type === "phone" ? (
                   <Phone project={p} activeScreen={i === active ? screen : 0} />
                 ) : (
@@ -405,10 +441,11 @@ export default function ProjectReel({ projects, labels }: { projects: ReelProjec
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   {p.links.map((link, li) => (
                     <ProjectLink
-                      key={link.href}
+                      key={"href" in link ? link.href : link.kind}
                       link={link}
                       theme={p.theme}
                       downloadOn={labels.downloadOn}
+                      comingSoon={labels.comingSoon}
                       primary={li === 0}
                       tabIndex={isActive ? 0 : -1}
                     />
