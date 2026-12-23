@@ -215,25 +215,32 @@ describe("realisations data", () => {
     expect(nysymb.media.type).toBe("web");
   });
 
-  it.each(["en", "fr"] as const)("lists the Nysymb app on the App Store (%s) and Google Play as coming soon", (lang) => {
+  it.each(["en", "fr"] as const)("lists the Nysymb app on the App Store (%s) and Google Play", (lang) => {
     const app = buildProjects(lang, getDictionary(lang)).find((p) => p.id === "nysymb-app")!;
     expect(app.links).toEqual([
       { kind: "appStore", href: `https://apps.apple.com/ca/app/nysymb/id6805629598?l=${lang === "fr" ? "fr-CA" : "en"}` },
-      { kind: "googlePlaySoon" },
+      { kind: "googlePlay", href: "https://play.google.com/store/apps/details?id=com.soizenfier.nysymb" },
     ]);
     expect(app.media).toMatchObject({ type: "phone", framed: false, backdrop: { src: reelImages.nysymbAppBanner } });
     if (app.media.type === "phone") expect(app.media.screens).toHaveLength(5);
   });
 
-  it("shows Google Play 'coming soon' as a badge, not a link", () => {
-    render(<ProjectReel projects={buildProjects("fr", getDictionary("fr"))} labels={{ ...labels, comingSoon: "Bientôt disponible sur" }} />);
+  it("links the Nysymb app to both stores on the page", () => {
+    render(<ProjectReel projects={buildProjects("fr", getDictionary("fr"))} labels={labels} />);
     fireEvent.click(screen.getByRole("tab", { name: /Nysymb App/ }));
     const panel = screen.getByRole("tabpanel");
-    const soon = within(panel).getAllByTestId("store-soon").find((el) => !el.closest("[inert]"))!;
-    expect(soon).toHaveTextContent("Bientôt disponible surGoogle Play");
+    const visible = (name: RegExp) => within(panel).getAllByRole("link", { name }).filter((a) => !a.closest("[inert]"));
+    expect(visible(/App Store/).map((a) => a.getAttribute("href"))).toEqual([expect.stringContaining("id6805629598")]);
+    expect(visible(/Google Play/).map((a) => a.getAttribute("href"))).toEqual(["https://play.google.com/store/apps/details?id=com.soizenfier.nysymb"]);
+  });
+
+  it("shows a store that is not live yet as a 'coming soon' badge, not a link", () => {
+    const soonProject = { ...projects[0], links: [{ kind: "googlePlaySoon" as const }] };
+    render(<ProjectReel projects={[soonProject]} labels={labels} />);
+    const soon = screen.getByTestId("store-soon");
+    expect(soon).toHaveTextContent("Coming soon onGoogle Play");
     expect(soon.closest("a")).toBeNull();
-    expect(within(panel).getByRole("link", { name: /App Store/ })).toHaveAttribute("href", expect.stringContaining("id6805629598"));
-    expect(within(panel).queryByRole("link", { name: /Google Play/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Google Play/ })).toBeNull();
   });
 
   it("every reel image exists in /public", () => {

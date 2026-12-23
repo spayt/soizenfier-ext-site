@@ -894,10 +894,10 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
         viewSite: "Visit the platform",
       },
       nysymbApp: {
-        tagline: "The Nysymb catalogue on iPhone: African documentaries filmed on location, streamed by subscription.",
-        attribution: "Built by SoiZenFier · 2026 · iOS, Android coming soon",
+        tagline: "The Nysymb catalogue on your phone: African documentaries filmed on location, streamed by subscription.",
+        attribution: "Built by SoiZenFier · 2026 · iOS & Android",
         description:
-          "The same films as the web platform, made for the phone. Pick a film back up where you left it, keep your favourites, and get a notification for every new release. Subscriptions and rentals go through the App Store.",
+          "The same films as the web platform, made for the phone. Pick a film back up where you left it, keep your favourites, and get a notification for every new release. Subscriptions and rentals go through the App Store or Google Play.",
         features: [
           "The whole catalogue, with no ads",
           "Resume playback where you left off",
@@ -1472,10 +1472,10 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
         viewSite: "Visiter la plateforme",
       },
       nysymbApp: {
-        tagline: "Le catalogue Nysymb sur iPhone : le documentaire africain filmé sur place, en streaming par abonnement.",
-        attribution: "Développé par SoiZenFier · 2026 · iOS, Android bientôt",
+        tagline: "Le catalogue Nysymb sur votre téléphone : le documentaire africain filmé sur place, en streaming par abonnement.",
+        attribution: "Développé par SoiZenFier · 2026 · iOS & Android",
         description:
-          "Les mêmes films que la plateforme web, pensés pour le téléphone. On reprend un film là où on l'a laissé, on garde ses favoris, et une notification arrive à chaque nouvelle sortie. L'abonnement et la location passent par l'App Store.",
+          "Les mêmes films que la plateforme web, pensés pour le téléphone. On reprend un film là où on l'a laissé, on garde ses favoris, et une notification arrive à chaque nouvelle sortie. L'abonnement et la location passent par l'App Store ou Google Play.",
         features: [
           "Tout le catalogue, sans publicité",
           "Reprise de lecture là où on s'est arrêté",

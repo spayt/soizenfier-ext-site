@@ -64,7 +64,7 @@ export function buildProjects(lang: Locale, dict: TranslationDictionary): ReelPr
       features: r.nysymbApp.features,
       links: [
         { kind: "appStore", href: `https://apps.apple.com/ca/app/nysymb/id6805629598?l=${lang === "fr" ? "fr-CA" : "en"}` },
-        { kind: "googlePlaySoon" },
+        { kind: "googlePlay", href: "https://play.google.com/store/apps/details?id=com.soizenfier.nysymb" },
       ],
       media: {
         ...phone("Nysymb", reelImages.nysymbApp),
