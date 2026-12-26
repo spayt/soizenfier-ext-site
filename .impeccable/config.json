@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-26T19:29:35.299Z",
+        "reason": "Transactional email HTML: web fonts are unsupported in most mail clients, so a system font stack is required; matches the existing admin email."
+      }
+    ]
+  }
+}
