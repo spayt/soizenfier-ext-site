@@ -52,6 +52,16 @@ const users = [
     subscriptions: { sub_a: sub("sub_a", "active", 4950) } },
   { uid: "b", email: "bruno@example.com", displayName: "Bruno", role: "User", createdAt: null, stripeCustomerId: "cus_b",
     subscriptions: { sub_b1: sub("sub_b1", "active", 12450), sub_b2: sub("sub_b2", "canceled", 24950) } },
+  { uid: "d", email: "dana@example.com", displayName: "Dana", role: "User", createdAt: null, stripeCustomerId: "cus_d",
+    subscriptions: {
+      sub_d: { ...sub("sub_d", "past_due", 4950),
+        paymentFailure: { invoiceId: "in_d", attempt: 1, nextAttempt: { seconds: 1_798_505_709 }, amount: 4950, currency: "cad", livemode: true } },
+    } },
+  { uid: "e", email: "eli@example.com", displayName: "Eli", role: "User", createdAt: null, stripeCustomerId: "cus_e",
+    subscriptions: {
+      sub_e: { ...sub("sub_e", "past_due", 4950),
+        paymentFailure: { invoiceId: "in_e", attempt: 4, nextAttempt: null, amount: 4950, currency: "cad", livemode: false } },
+    } },
   { uid: "c", email: "nosub@example.com", displayName: "No Sub", role: "User", createdAt: null, stripeCustomerId: null,
     subscriptions: null },
 ];
@@ -96,7 +106,7 @@ describe("AdminPageClient", () => {
     await userEvent.type(screen.getByPlaceholderText("Search by name or email…"), "ALICE");
     expect(screen.getByText("Alice")).toBeInTheDocument();
     expect(screen.queryByText("Bruno")).not.toBeInTheDocument();
-    expect(screen.getByText(/\(1 of 2\)/)).toBeInTheDocument();
+    expect(screen.getByText(/\(1 of 4\)/)).toBeInTheDocument();
   });
 
   it("filters by subscription status", async () => {
@@ -110,6 +120,38 @@ describe("AdminPageClient", () => {
     await renderAs("Administrator");
     await userEvent.type(screen.getByPlaceholderText("Search by name or email…"), "zzz");
     expect(screen.getByText("No results match your search.")).toBeInTheDocument();
+  });
+
+  it("flags failing renewals on the user row and shows the next retry in the subscription card", async () => {
+    await renderAs("Administrator");
+    const row = (name: string) => screen.getByText(name).closest("button")!;
+    expect(within(row("Dana")).getByText("Payment failed")).toBeInTheDocument();
+    expect(within(row("Alice")).queryByText("Payment failed")).toBeNull();
+
+    await userEvent.click(screen.getByText("Dana"));
+    const notice = screen.getByRole("status");
+    expect(notice).toHaveTextContent(/Payment failed · CA\$49\.50 · attempt 1/);
+    const expected = new Date(1_798_505_709_000).toLocaleString(undefined, {
+      weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
+    });
+    expect(notice).toHaveTextContent(`Next retry: ${expected}`);
+    expect(within(notice).getByRole("link", { name: "Open the invoice in Stripe" }))
+      .toHaveAttribute("href", "https://dashboard.stripe.com/invoices/in_d");
+  });
+
+  it("says there is no retry left after the final attempt", async () => {
+    await renderAs("Administrator");
+    await userEvent.click(screen.getByText("Eli"));
+    const notice = screen.getByRole("status");
+    expect(notice).toHaveTextContent("attempt 4");
+    expect(notice).toHaveTextContent("No retry left: the last automatic attempt failed.");
+    expect(within(notice).getByRole("link")).toHaveAttribute("href", "https://dashboard.stripe.com/test/invoices/in_e");
+  });
+
+  it("shows no failure notice for a healthy subscription", async () => {
+    await renderAs("Administrator");
+    await userEvent.click(screen.getByText("Alice"));
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("saves a subscription's domain and package as nested fields of the user document", async () => {

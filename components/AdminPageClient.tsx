@@ -22,6 +22,18 @@ type SubscriptionData = {
   canceled_at: { seconds: number } | null;
   websitePackage: string | null;
   domain: string | null;
+  /** Set by the Stripe webhook while a renewal payment is failing. */
+  paymentFailure?: PaymentFailure | null;
+};
+
+type PaymentFailure = {
+  invoiceId: string;
+  attempt: number;
+  /** Next automatic retry; null when Stripe will not retry again. */
+  nextAttempt: { seconds: number } | null;
+  amount: number;
+  currency: string;
+  livemode: boolean;
 };
 
 type UserDocument = {
@@ -60,6 +72,34 @@ function StatusDot({ status }: { status: string }) {
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${s.dot}`} />
       {status}
     </span>
+  );
+}
+
+function formatDateTime(ts: { seconds: number }): string {
+  return new Date(ts.seconds * 1000).toLocaleString(undefined, {
+    weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
+  });
+}
+
+// ── Failed renewal: attempt count and next retry ─────────────────────────────
+function PaymentFailureNotice({ failure }: { failure: PaymentFailure }) {
+  const invoiceUrl = `https://dashboard.stripe.com/${failure.livemode ? "" : "test/"}invoices/${encodeURIComponent(failure.invoiceId)}`;
+  return (
+    <div role="status" className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2.5 text-xs space-y-1">
+      <p className="font-bold text-amber-300">
+        Payment failed · {formatMoney(failure.amount, failure.currency)} · attempt {failure.attempt}
+      </p>
+      <p className="text-slate-300">
+        {failure.nextAttempt ? (
+          <>Next retry: <span className="font-semibold text-white">{formatDateTime(failure.nextAttempt)}</span></>
+        ) : (
+          <>No retry left: the last automatic attempt failed.</>
+        )}
+      </p>
+      <a href={invoiceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-amber-300 underline underline-offset-2 hover:text-amber-200">
+        Open the invoice in Stripe
+      </a>
+    </div>
   );
 }
 
@@ -115,6 +155,7 @@ function SubCard({ userId, sub }: { userId: string; sub: SubscriptionData }) {
         <span className="text-slate-500">{sub.cancel_at ? "Cancels" : "Renews"}</span>
         <span className="text-slate-300">{formatDate(sub.cancel_at ?? sub.current_period_end)}</span>
       </div>
+      {sub.paymentFailure && <PaymentFailureNotice failure={sub.paymentFailure} />}
 
       {/* Package + domain tied to this subscription */}
       <div className="grid sm:grid-cols-2 gap-3 pt-3 border-t border-white/6">
@@ -202,6 +243,7 @@ function UserCard({ user }: { user: UserDocument }) {
   const activeSubs = subs.filter((s) => s.status === "active" || s.status === "trialing");
   const totalAmount = activeSubs.reduce((sum, s) => sum + (s.amount ?? 0), 0);
   const currency = activeSubs[0]?.currency ?? "cad";
+  const failing = subs.some((s) => s.paymentFailure);
 
   return (
     <div className="rounded-3xl bg-slate-900 border border-white/8 overflow-hidden">
@@ -240,6 +282,11 @@ function UserCard({ user }: { user: UserDocument }) {
                 <span className="text-[10px] text-slate-500 font-normal">/mo</span>
               </p>
             </div>
+          )}
+          {failing && (
+            <span className="rounded-full bg-amber-400/15 border border-amber-400/25 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+              Payment failed
+            </span>
           )}
           {user.role === "Administrator" && (
             <span className="rounded-full bg-yellow-400/15 border border-yellow-400/25 px-2.5 py-0.5 text-xs font-bold text-yellow-400">
