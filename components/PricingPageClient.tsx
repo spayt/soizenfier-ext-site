@@ -190,6 +190,7 @@ export default function PricingPageClient({ locale, dictionary }: PricingPageCli
               );
             })}
           </div>
+          <p className="mt-6 text-sm text-slate-600">{dictionary.pricingPage.taxNote}</p>
         </section>
 
         {/* ── CUSTOM QUOTE CTA ── */}

@@ -50,6 +50,7 @@ export type TranslationDictionary = {
     pricingPreviewSubtitle: string;
     pricingPreviewWebsiteLabel: string;
     pricingPreviewMaintenanceLabel: string;
+    pricingPreviewTaxNote: string;
     pricingPreviewButton: string;
     trustStats: { value: string; label: string }[];
     ctaHeading: string;
@@ -174,6 +175,8 @@ export type TranslationDictionary = {
     getStarted: string;
     mostPopular: string;
     noContract: string;
+    /** Under the monthly plans: taxes added at checkout in Canada. */
+    taxNote: string;
     customQuote: string;
     customQuoteDesc: string;
     websitePackages: Record<
@@ -464,6 +467,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
       pricingPreviewSubtitle: "Website Projects",
       pricingPreviewWebsiteLabel: "Website Projects",
       pricingPreviewMaintenanceLabel: "Maintenance Plans",
+      pricingPreviewTaxNote: "+ tax in Canada",
       pricingPreviewButton: "View All Plans",
       trustStats: [
         { value: "Fixed pricing", label: "No surprise invoices" },
@@ -671,6 +675,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
       getStarted: "Get Started",
       mostPopular: "Most Popular",
       noContract: "No long-term contract · Cancel anytime",
+      taxNote: "Prices before tax. For customers in Canada, GST/HST and QST are added at checkout based on your province.",
       customQuote: "Need something different?",
       customQuoteDesc: "Every project is unique. Let's talk about yours.",
       websitePackages: {
@@ -1038,6 +1043,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
       pricingPreviewSubtitle: "Projets Web",
       pricingPreviewWebsiteLabel: "Projets Web",
       pricingPreviewMaintenanceLabel: "Forfaits de maintenance",
+      pricingPreviewTaxNote: "+ taxes au Canada",
       pricingPreviewButton: "Voir tous les forfaits",
       trustStats: [
         { value: "Prix fixes", label: "Aucune facture surprise" },
@@ -1247,6 +1253,7 @@ const dictionaries: Record<Locale, TranslationDictionary> = {
       getStarted: "Commencer",
       mostPopular: "Le plus populaire",
       noContract: "Sans engagement · Annulation à tout moment",
+      taxNote: "Prix avant taxes. Pour les clients au Canada, la TPS/TVH et la TVQ s'ajoutent au paiement selon votre province.",
       customQuote: "Besoin d'autre chose ?",
       customQuoteDesc: "Chaque projet est unique. Parlons du vôtre.",
       websitePackages: {

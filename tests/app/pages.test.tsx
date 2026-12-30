@@ -110,6 +110,18 @@ describe("realisations page", () => {
   });
 });
 
+describe("taxes on the monthly plans", () => {
+  it.each([
+    ["en", "GST/HST and QST are added at checkout", "+ tax in Canada"],
+    ["fr", "la TPS/TVH et la TVQ s'ajoutent au paiement", "+ taxes au Canada"],
+  ])("are announced on the pricing and home pages (%s)", async (lang, pricingNote, homeNote) => {
+    const pricing = await renderPage(await localizedPages["/pricing"](), { lang });
+    expect(pricing).toContain(pricingNote);
+    const home = await renderPage(await localizedPages["/"](), { lang });
+    expect(home).toContain(homeNote);
+  });
+});
+
 describe("project detail pages", () => {
   it.each(["en", "fr"])("every project renders in %s", async (lang) => {
     const mod = await import("@/app/[lang]/projects/[slug]/page");

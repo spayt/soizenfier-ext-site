@@ -326,6 +326,7 @@ export default async function Home({ params }: HomePageProps) {
                     $49.50+
                     <span className="text-lg font-normal text-slate-400"> /mo</span>
                   </p>
+                  <p className="mt-1 text-xs text-slate-400">{dictionary.home.pricingPreviewTaxNote}</p>
                 </div>
               </div>
             </div>
